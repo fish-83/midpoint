@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中間駅提案アプリ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-icon">🚉</div>
+      <div>
+        <h1 class="header-title">中間駅を探す</h1>
+        <p class="header-sub">みんなにとって公平な集合駅を提案します</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 参加者入力 -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="section-icon">👥</span> 参加者と最寄駅
+      </h2>
+
+      <datalist id="station-list"></datalist>
+
+      <div id="participants-list"></div>
+
+      <button class="btn btn-add" id="add-btn" type="button">
+        <span>＋ 参加者を追加</span>
+      </button>
+    </section>
+
+    <!-- 集合日時 -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="section-icon">📅</span> 集合日時（任意）
+      </h2>
+      <input
+        type="datetime-local"
+        id="datetime-input"
+        class="datetime-input"
+      >
+      <p class="input-hint">※ 日時指定はAPI連携後に時刻帯による混雑考慮に使用予定</p>
+    </section>
+
+    <!-- 重視条件 -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="section-icon">⚖️</span> 重視する条件
+      </h2>
+      <div class="priority-grid">
+        <label class="priority-item">
+          <input type="radio" name="priority" value="balanced" checked>
+          <span class="priority-label">
+            <span class="priority-emoji">🎯</span>
+            <span class="priority-name">バランス</span>
+            <span class="priority-desc">総合的に最適な駅</span>
+          </span>
+        </label>
+        <label class="priority-item">
+          <input type="radio" name="priority" value="time">
+          <span class="priority-label">
+            <span class="priority-emoji">⏱️</span>
+            <span class="priority-name">時間重視</span>
+            <span class="priority-desc">平均移動時間を短く</span>
+          </span>
+        </label>
+        <label class="priority-item">
+          <input type="radio" name="priority" value="fare">
+          <span class="priority-label">
+            <span class="priority-emoji">💴</span>
+            <span class="priority-name">運賃重視</span>
+            <span class="priority-desc">みんなの交通費を安く</span>
+          </span>
+        </label>
+        <label class="priority-item">
+          <input type="radio" name="priority" value="fairness">
+          <span class="priority-label">
+            <span class="priority-emoji">🤝</span>
+            <span class="priority-name">公平性重視</span>
+            <span class="priority-desc">移動時間の差を均等に</span>
+          </span>
+        </label>
+        <label class="priority-item">
+          <input type="radio" name="priority" value="transfers">
+          <span class="priority-label">
+            <span class="priority-emoji">🚇</span>
+            <span class="priority-name">乗換少なめ</span>
+            <span class="priority-desc">乗換回数を最小化</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 検索ボタン -->
+    <button class="btn btn-search" id="search-btn" type="button">
+      <span id="search-btn-text">🔍 集合駅を探す</span>
+    </button>
+
+    <!-- エラーメッセージ -->
+    <div id="error-box" class="error-box hidden"></div>
+
+    <!-- 結果 -->
+    <section id="results-section" class="hidden">
+      <h2 class="results-title">おすすめ集合駅</h2>
+      <div id="unknown-stations-notice" class="notice hidden"></div>
+      <div id="results-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>※ 現在の所要時間・運賃は距離ベースの概算値です。実際と異なる場合があります。</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
